@@ -1,0 +1,20 @@
+Query_ID	Target_ID	Optimal_offset	p-value	E-value	q-value	Overlap	Query_consensus	Target_consensus	Orientation
+filter20_shuf	MA0642.3	-4	2.09887e-05	0.018449	0.0335588	7	TTGACCAATTA	CCAATTA	+
+filter20_shuf	MA0875.2	-5	5.53594e-05	0.0486609	0.0442571	6	TTGACCAATTA	CAATTA	+
+filter20_shuf	MA1498.3	-5	8.88366e-05	0.0780874	0.047347	6	TTGACCAATTA	CAATTA	+
+filter42_shuf	MA0004.1	-2	1.00385e-05	0.00882388	0.00857098	6	CGCACGTGACC	CACGTG	+
+filter42_shuf	MA0058.4	-2	5.22964e-05	0.0459685	0.0111628	6	CGCACGTGACC	CACGTG	+
+filter42_shuf	MA0622.2	-2	5.22964e-05	0.0459685	0.0111628	6	CGCACGTGACC	CACGTG	+
+filter42_shuf	MA0825.2	-2	5.22964e-05	0.0459685	0.0111628	6	CGCACGTGACC	CACGTG	+
+filter42_shuf	MA0871.3	-2	0.000113269	0.0995633	0.0214911	8	CGCACGTGACC	CACGTGAC	+
+filter42_shuf	MA0603.2	-2	0.000159469	0.140173	0.0232537	8	CGCACGTGACC	CACGTGAC	-
+filter42_shuf	MA1464.2	-2	0.000159469	0.140173	0.0232537	8	CGCACGTGACC	CACGTGAC	-
+filter42_shuf	MA0692.2	-2	0.00017703	0.155609	0.0232537	8	CGCACGTGACC	CACGTGAC	+
+filter42_shuf	MA0147.4	-1	0.00017703	0.155609	0.0232537	8	CGCACGTGACC	GCACGTGG	-
+filter42_shuf	MA0664.2	-2	0.000263872	0.231943	0.0318972	8	CGCACGTGACC	CACGTGAT	-
+filter42_shuf	MA0819.3	-1	0.000280191	0.246287	0.0318972	7	CGCACGTGACC	ACACGTG	+
+filter54_shuf	MA1119.2	0	2.70297e-05	0.0237591	0.0475182	11	TGATACCGGAT	TGAAACCTGAT	+
+
+# Tomtom (Motif Comparison Tool): Version 5.5.9 compiled on May 27 2026 at 12:41:21
+# The format of this file is described at https://meme-suite.org/meme/doc/tomtom-output-format.html.
+# tomtom -no-ssc -oc results/tomtom_null -verbosity 1 -min-overlap 5 -dist pearson -thresh 0.05 results/filters_shuffled.meme results/jaspar.meme

@@ -1,0 +1,134 @@
+configfile: "config.yaml"
+
+DONORS = list(config["donors"])
+
+URLS = {}
+with open("resources/peak_urls.tsv") as fh:
+    for line in fh:
+        if not line.startswith("#") and line.strip():
+            a, u = line.split()[:2]
+            URLS[a] = u
+
+
+def acc(donor, mark):
+    return config["donors"][donor][mark]
+
+
+rule all:
+    input:
+        expand("data/{donor}/regions.bed", donor=DONORS),
+        expand("data/{donor}/regions.fa", donor=DONORS),
+        "data/label_counts.tsv",
+
+
+rule fetch_peaks:
+    output:
+        "data/peaks/{acc}.bed.gz",
+    params:
+        url=lambda w: URLS[w.acc],
+    shell:
+        "curl -fsS -o {output} '{params.url}'"
+
+
+# narrowPeak -> fixed-width window centred on the summit (column 10).
+rule summit_windows:
+    input:
+        peaks=lambda w: "data/peaks/%s.bed.gz" % acc(w.donor, "atac"),
+        sizes="data/chrom.sizes",
+    output:
+        "data/{donor}/windows.bed",
+    params:
+        half=config["window"] // 2,
+    shell:
+        """
+        zcat {input.peaks} \
+          | awk -v OFS='\\t' '$1 ~ /^chr([0-9]|1[0-9]|2[0-2])$/ {{s=$2+$10; print $1,s,s+1,"w"NR,$7}}' \
+          | bedtools sort -i - \
+          | bedtools slop -g {input.sizes} -l {params.half} -r {params.half} -i - \
+          | awk -v OFS='\\t' -v W={config[window]} '$3-$2 >= W {{print $1,$2,$2+W,$4,$5}}' \
+          > {output}
+        """
+
+
+rule chrom_sizes:
+    input:
+        config["genome"] + ".fai",
+    output:
+        "data/chrom.sizes",
+    shell:
+        "awk -v OFS='\\t' '$1 ~ /^chr([0-9]|1[0-9]|2[0-2])$/ {{print $1,$2}}' {input} | sort -k1,1 > {output}"
+
+
+rule tss_windows:
+    input:
+        config["refflat"],
+    output:
+        "data/tss_pad.bed",
+    params:
+        pad=config["tss_pad"],
+    shell:
+        """
+        awk -v OFS='\\t' -v P={params.pad} '$3 ~ /^chr([0-9]|1[0-9]|2[0-2])$/ {{
+              t = ($4=="+") ? $5 : $6-1; s = t-P; if (s<0) s=0; print $3,s,t+P }}' {input} \
+          | bedtools sort -i - | bedtools merge -i - > {output}
+        """
+
+
+rule merged_mark:
+    input:
+        lambda w: "data/peaks/%s.bed.gz" % acc(w.donor, w.mark),
+    output:
+        "data/{donor}/{mark}.bed",
+    wildcard_constraints:
+        mark="h3k27ac|h3k4me1|h3k4me3",
+    shell:
+        """
+        zcat {input} | cut -f1-3 \
+          | awk '$1 ~ /^chr([0-9]|1[0-9]|2[0-2])$/' \
+          | bedtools sort -i - | bedtools merge -i - > {output}
+        """
+
+
+# Candidates are distal accessible regions: an ATAC/DNase summit window that
+# carries no H3K4me3 peak and sits more than tss_pad from any GENCODE TSS.
+# Label 1 if the window overlaps an H3K27ac peak.
+rule label_regions:
+    input:
+        win="data/{donor}/windows.bed",
+        k4me3="data/{donor}/h3k4me3.bed",
+        k27ac="data/{donor}/h3k27ac.bed",
+        tss="data/tss_pad.bed",
+    output:
+        "data/{donor}/regions.bed",
+    shell:
+        """
+        bedtools intersect -a {input.win} -b {input.k4me3} -v \
+          | bedtools intersect -a - -b {input.tss} -v \
+          | bedtools intersect -a - -b {input.k27ac} -c \
+          | awk -v OFS='\\t' '{{print $1,$2,$3,$4,$5,($6>0)?1:0}}' > {output}
+        """
+
+
+rule region_fasta:
+    input:
+        bed="data/{donor}/regions.bed",
+        fa=config["genome"],
+    output:
+        "data/{donor}/regions.fa",
+    shell:
+        "bedtools getfasta -fi {input.fa} -bed {input.bed} -name -fo {output}"
+
+
+rule label_counts:
+    input:
+        expand("data/{donor}/regions.bed", donor=DONORS),
+    output:
+        "data/label_counts.tsv",
+    shell:
+        """
+        printf 'donor\\tn\\tk27ac_pos\\tk27ac_neg\\n' > {output}
+        for f in {input}; do
+          d=$(basename $(dirname $f))
+          awk -v d=$d -v OFS='\\t' '{{n++; a+=$6}} END{{print d,n,a,n-a}}' $f >> {output}
+        done
+        """

@@ -1,0 +1,9 @@
+{
+  "checkpoint": "results/cnn_seq.pt",
+  "test_gc_matched": {
+    "n": 1324,
+    "pos_rate": 0.5,
+    "auroc": 0.7694640428619672,
+    "ap": 0.7522124545597797
+  }
+}

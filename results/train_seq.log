@@ -1,0 +1,57 @@
+epoch  1 loss 1.0057 val auroc 0.7309 ap 0.5237
+epoch  2 loss 0.9234 val auroc 0.7594 ap 0.5535
+epoch  3 loss 0.8918 val auroc 0.7284 ap 0.4977
+epoch  4 loss 0.8656 val auroc 0.7665 ap 0.5653
+epoch  5 loss 0.8436 val auroc 0.7549 ap 0.5447
+epoch  6 loss 0.8093 val auroc 0.7684 ap 0.5729
+epoch  7 loss 0.7863 val auroc 0.7748 ap 0.5854
+epoch  8 loss 0.7587 val auroc 0.7685 ap 0.5795
+epoch  9 loss 0.7239 val auroc 0.7530 ap 0.5515
+epoch 10 loss 0.6983 val auroc 0.7743 ap 0.5959
+epoch 11 loss 0.6544 val auroc 0.7477 ap 0.5536
+epoch 12 loss 0.6271 val auroc 0.7544 ap 0.5615
+epoch 13 loss 0.6025 val auroc 0.7538 ap 0.5650
+epoch 14 loss 0.5776 val auroc 0.7386 ap 0.5324
+epoch 15 loss 0.5458 val auroc 0.7600 ap 0.5658
+epoch 16 loss 0.5207 val auroc 0.7501 ap 0.5496
+epoch 17 loss 0.4932 val auroc 0.7505 ap 0.5513
+epoch 18 loss 0.4812 val auroc 0.7582 ap 0.5638
+epoch 19 loss 0.4624 val auroc 0.7520 ap 0.5547
+epoch 20 loss 0.4261 val auroc 0.7474 ap 0.5411
+epoch 21 loss 0.4054 val auroc 0.7496 ap 0.5493
+epoch 22 loss 0.3899 val auroc 0.7433 ap 0.5395
+epoch 23 loss 0.3731 val auroc 0.7346 ap 0.5331
+epoch 24 loss 0.3639 val auroc 0.7326 ap 0.5336
+epoch 25 loss 0.3457 val auroc 0.7413 ap 0.5449
+epoch 26 loss 0.3315 val auroc 0.7435 ap 0.5459
+epoch 27 loss 0.3124 val auroc 0.7375 ap 0.5313
+epoch 28 loss 0.3024 val auroc 0.7465 ap 0.5432
+epoch 29 loss 0.2931 val auroc 0.7455 ap 0.5360
+epoch 30 loss 0.2656 val auroc 0.7326 ap 0.5122
+{
+  "tag": "seq",
+  "donor": "d54",
+  "signal": false,
+  "epochs": 30,
+  "params": 159553,
+  "val": {
+    "n": 1755,
+    "pos_rate": 0.28603988885879517,
+    "auroc": 0.7743089891034426,
+    "ap": 0.5958681434837887
+  },
+  "test": {
+    "n": 2249,
+    "pos_rate": 0.29435303807258606,
+    "auroc": 0.7784643734877603,
+    "ap": 0.5888049903847034
+  },
+  "other_donor": {
+    "d37": {
+      "n": 42737,
+      "pos_rate": 0.3915576636791229,
+      "auroc": 0.6595708925679898,
+      "ap": 0.5368415267670884
+    }
+  }
+}

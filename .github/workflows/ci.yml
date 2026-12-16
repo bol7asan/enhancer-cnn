@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  dryrun:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install snakemake-minimal pyyaml ruff
+      - run: ruff check src workflow
+      - name: snakemake dry run
+        run: |
+          mkdir -p resources
+          touch resources/hg38.fa resources/hg38.fa.fai resources/gencode.v27.refFlat.txt
+          snakemake -s workflow/Snakefile -n -q

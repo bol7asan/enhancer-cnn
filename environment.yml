@@ -1,0 +1,21 @@
+name: enhancer-cnn
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - bedtools=2.31.1
+  - meme=5.5.9
+  - snakemake-minimal=8.*
+  - pytorch=2.*
+  - cpuonly
+  - numpy=1.26.*
+  - scipy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - pyyaml
+  - pip
+  - pip:
+      - logomaker==0.8
+      - pyjaspar==4.0.0

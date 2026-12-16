@@ -1,0 +1,9 @@
+data/
+resources/
+results/*.pt
+results/*.npy
+results/tomtom*/*.html
+results/tomtom*/*.xml
+.snakemake/
+__pycache__/
+results/jaspar.meme

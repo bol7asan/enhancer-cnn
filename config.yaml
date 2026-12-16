@@ -1,0 +1,25 @@
+genome: resources/hg38.fa
+refflat: resources/gencode.v27.refFlat.txt
+
+window: 600
+tss_pad: 2000
+
+# ENCODE GRCh38 peak files. Donor 54y is the training biosample, donor 37y is
+# held out entirely and only used as a second-donor test set.
+donors:
+  d54:
+    atac:    ENCFF030AIT   # ATAC-seq pseudoreplicated peaks, ENCSR999NKW
+    h3k27ac: ENCFF988OBU   # ENCSR763IDK
+    h3k4me1: ENCFF494GSR   # ENCSR642CSX
+    h3k4me3: ENCFF150BOD   # ENCSR748RBT
+  d37:
+    atac:    ENCFF233XNV   # DNase-seq peaks, ENCSR564FZH
+    h3k27ac: ENCFF148FWQ   # ENCSR841AJO
+    h3k4me1: ENCFF025JOE   # ENCSR155XVP
+    h3k4me3: ENCFF594ERP   # ENCSR153NDQ
+
+splits:
+  train: [chr1, chr2, chr3, chr4, chr5, chr6, chr7, chr8, chr9, chr10, chr11,
+          chr12, chr13, chr14, chr15, chr16]
+  val:   [chr17, chr18]
+  test:  [chr19, chr20, chr21, chr22]
