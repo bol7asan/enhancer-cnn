@@ -1,0 +1,10 @@
+# ENCODE GRCh38 peak files, from the ENCODE public S3 mirror.
+# The portal serves the same bytes at https://www.encodeproject.org/files/<acc>/@@download/<acc>.bed.gz
+ENCFF030AIT	https://encode-public.s3.amazonaws.com/2021/02/25/524b609f-fc41-447f-bf72-42dd253ab3f4/ENCFF030AIT.bed.gz
+ENCFF988OBU	https://encode-public.s3.amazonaws.com/2019/09/09/03b54519-b25e-4b3e-b7a7-4b32b58f1823/ENCFF988OBU.bed.gz
+ENCFF494GSR	https://encode-public.s3.amazonaws.com/2019/09/07/b2b6895c-2cd1-4a62-b8d9-a4a08ec2425d/ENCFF494GSR.bed.gz
+ENCFF150BOD	https://encode-public.s3.amazonaws.com/2020/09/22/52c52981-e9eb-48ef-a3c3-7eb83ffd9483/ENCFF150BOD.bed.gz
+ENCFF233XNV	https://encode-public.s3.amazonaws.com/2020/10/06/6ac31350-893b-4631-acb8-5b651f2af85e/ENCFF233XNV.bed.gz
+ENCFF148FWQ	https://encode-public.s3.amazonaws.com/2019/09/03/9c8c963f-0bda-42cf-900f-4f1ba2518102/ENCFF148FWQ.bed.gz
+ENCFF025JOE	https://encode-public.s3.amazonaws.com/2019/09/07/b8a56918-5c8f-43fb-a7f1-2ecb0d1f0572/ENCFF025JOE.bed.gz
+ENCFF594ERP	https://encode-public.s3.amazonaws.com/2020/09/24/6b329a11-e1b3-4563-9091-725759ae3cb2/ENCFF594ERP.bed.gz

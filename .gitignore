@@ -1,5 +1,6 @@
 data/
-resources/
+resources/*
+!resources/peak_urls.tsv
 results/*.pt
 results/*.npy
 results/tomtom*/*.html
