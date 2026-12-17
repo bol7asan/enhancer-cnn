@@ -9,7 +9,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install snakemake-minimal pyyaml ruff
+      - run: pip install snakemake pyyaml ruff
       - run: ruff check src workflow
       - name: snakemake dry run
         run: |
